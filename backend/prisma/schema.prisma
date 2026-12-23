@@ -28,6 +28,8 @@ model conferences {
   notification_deadline DateTime?           @db.Timestamptz(6)
   final_deadline        DateTime?           @db.Timestamptz(6)
   max_pages             Int?
+  description           String?
+  timezone              String              @default("Europe/Zagreb") @db.VarChar(64)
   chair_id              Int?
   status                String?             @default("pending") @db.VarChar(20)
   program_published     Boolean?            @default(false)

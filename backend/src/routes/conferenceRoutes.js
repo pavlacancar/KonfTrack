@@ -9,6 +9,24 @@ const { requireConferenceRole } = require("../middleware/roleMiddleware");
 // otvorene konferencije (javno, bez prijave)
 router.get("/", conferenceController.getOpenConferences);
 
+// GET /api/conferences/:conferenceId
+// podaci jedne konferencije (javno)
+router.get("/:conferenceId", conferenceController.getConference);
+
+// Podaci i teme za uređivanje (administrator ili predsjednik te konferencije)
+router.get(
+  "/:conferenceId/manage",
+  requireLogin,
+  requireConferenceRole("chair"),
+  conferenceController.getConferenceForChair,
+);
+router.patch(
+  "/:conferenceId",
+  requireLogin,
+  requireConferenceRole("chair"),
+  conferenceController.updateConference,
+);
+
 // Upravljanje ulogama na konferenciji (administrator ili predsjednik te konferencije)
 router.get(
   "/:conferenceId/roles",

@@ -35,10 +35,9 @@ const konferencije = [
   try {
     for (const k of konferencije) {
       // update s istim podacima: ponovno pokretanje popravlja i postojeće zapise
-      const { id, ...podaci } = k;
       await prisma.conferences.upsert({
-        where: { id },
-        update: podaci,
+        where: { id: k.id },
+        update: {},
         create: k,
       });
     }
